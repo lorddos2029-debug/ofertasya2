@@ -194,6 +194,14 @@
     {
       "source": "/coluna/",
       "destination": "/coluna.html"
+    },
+    {
+      "source": "/cortina",
+      "destination": "/cortina.html"
+    },
+    {
+      "source": "/cortina/",
+      "destination": "/cortina.html"
     }
   ],
   "headers": [

@@ -6,7 +6,7 @@ import {icon,paymentBrandsMarkup} from './layout-icons.js';
 export function applyProductLayout(product,money){
  const $=s=>document.querySelector(s);
  $('.announcement').innerHTML='<span>Frete grátis para todo o Brasil</span><span>Promoção de Black Friday</span><span>Ofertasya · Boas escolhas</span>';
- const header=$('header'),nav=header.querySelector('nav');nav.id='store-navigation';nav.setAttribute('aria-label','Produtos');
+ const header=$('header'),nav=header.querySelector('nav');nav.id='store-navigation';nav.setAttribute('aria-label','Produtos');if(!nav.querySelector('a[href="/cortina"]')){const link=document.createElement('a');link.href='/cortina';link.textContent='Cortina LED';nav.prepend(link)}
  const menu=document.createElement('button');menu.type='button';menu.className='layout-menu';menu.setAttribute('aria-controls',nav.id);header.prepend(menu);
  const setMenu=open=>{header.classList.toggle('menu-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.innerHTML=icon(open?'close':'menu',24)};setMenu(false);menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true');nav.addEventListener('click',()=>setMenu(false));
  const search=document.createElement('form');search.className='layout-search';search.setAttribute('role','search');search.innerHTML=icon('search',18)+'<input type="search" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off" aria-controls="product-search-results"><div id="product-search-results" hidden></div>';
