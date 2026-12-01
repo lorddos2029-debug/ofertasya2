@@ -1,3 +1,4 @@
+import {cardOption} from './card-installments.mjs';
 // Shared product layout. Product, checkout and gallery behavior stay in store.js.
 import {paymentIcons} from './product-payment-icons.js';
 export function applyProductLayout(product, money) {
@@ -28,8 +29,8 @@ export function applyProductLayout(product, money) {
  else rating.textContent='Confira as avaliações do produto';
  purchase.querySelector('h1').after(rating);
  const pay=document.createElement('button');pay.type='button';pay.className='layout-payment-toggle';pay.textContent='▣ Opções de pagamento';pay.setAttribute('aria-expanded','false');pay.setAttribute('aria-controls','product-payment-info');
- const info=document.createElement('p');info.id='product-payment-info';info.hidden=true;info.textContent='PIX'+(product.pixDiscount?' com '+product.pixDiscount+'% de desconto':'')+'. Cartão: até 3x sem juros.';
- pay.onclick=()=>{info.hidden=!info.hidden;pay.setAttribute('aria-expanded',String(!info.hidden))};
+ const info=document.createElement('p');info.id='product-payment-info';info.hidden=true;info.textContent='PIX'+(product.pixDiscount?' com '+product.pixDiscount+'% de desconto':'')+'. Cartão: até 3x sem juros ou até 12x com juros. Valores abaixo sem frete.';
+ for(let n=1;n<=12;n++){const line=document.createElement('span');line.style.display='block';line.textContent=cardOption(product.price,n);info.append(line)}pay.onclick=()=>{info.hidden=!info.hidden;pay.setAttribute('aria-expanded',String(!info.hidden))};
  const priceBox=$('.price-box');priceBox.append(pay,info);
  const pix=priceBox.querySelector('.pix-price');if(pix){const icon=document.createElement('img');icon.src='/assets/ofertasya/pix.png';icon.alt='';icon.width=17;icon.height=17;pix.prepend(icon);priceBox.append(pix)}
  const paymentMarks=document.createElement('div');paymentMarks.className='layout-payment-marks';paymentMarks.innerHTML='<span>Formas de pagamento</span><div>'+paymentIcons+'</div>';
