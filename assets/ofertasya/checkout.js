@@ -1,5 +1,5 @@
 import {validPhone,normalizePhone,formatPhone} from './phone.mjs';
-import {tokenizeBeehiveCard} from './beehive-card.mjs';
+import {tokenizeBeehiveCard,prepareBeehiveCard} from './beehive-card.mjs';
 import {shippingOptions,shippingFor} from './shipping.mjs';
 import {initCheckoutLayout,paintCheckoutItem} from './checkout-layout.js';
 initCheckoutLayout();
@@ -40,7 +40,7 @@ try{const saved=JSON.parse(sessionStorage.getItem('ofertasya-charge')||'null');i
 
 // Card data is tokenized directly by Beehive; only its short-lived token reaches the store.
 function refreshPaymentMethod(){if(charge)return;
- const selected=document.querySelector('[name="payment-method"]:checked')?.value;const card=selected==='card';$('#error').hidden=true;
+ const selected=document.querySelector('[name="payment-method"]:checked')?.value;const card=selected==='card';$('#error').hidden=true;if(card)prepareBeehiveCard().catch(()=>{});
  $('#card-fields').hidden=!card;$('#card-fields').querySelectorAll('input,select').forEach(input=>{input.disabled=!card});
  $('#generate').disabled=!selected||!cart.length;$('#generate').textContent=card?'Pagar com cartão':selected==='pix'?'Gerar PIX':'Selecione a forma de pagamento';
  refreshTotal();
