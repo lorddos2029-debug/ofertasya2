@@ -196,6 +196,14 @@
       "destination": "/coluna.html"
     },
     {
+      "source": "/estante",
+      "destination": "/estante.html"
+    },
+    {
+      "source": "/estante/",
+      "destination": "/estante.html"
+    },
+    {
       "source": "/cortina",
       "destination": "/cortina.html"
     },
